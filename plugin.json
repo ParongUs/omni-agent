@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "omni-agent",
+  "displayName": "OmniAgent",
+  "version": "1.0.0",
+  "description": "Use Gemini, ChatGPT, Claude, Grok, DeepSeek, Ollama, and subscription CLIs as coding agents and subagents inside Antigravity App using their own quotas.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open OmniAgent in the side panel",
+    "Use DeepSeek as a read-only subagent to review the current workspace",
+    "List available external chatbot providers and installed subscription CLIs"
+  ],
+  "author": {
+    "name": "ParongUs",
+    "url": "https://github.com/ParongUs"
+  },
+  "homepage": "https://github.com/ParongUs/omni-agent",
+  "repository": "https://github.com/ParongUs/omni-agent",
+  "license": "MIT",
+  "keywords": [
+    "chatgpt",
+    "gemini",
+    "claude",
+    "grok",
+    "deepseek",
+    "coding-agent",
+    "subagent",
+    "byok"
+  ]
+}

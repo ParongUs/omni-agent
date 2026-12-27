@@ -1,0 +1,136 @@
+{
+  "name": "omni-agent-bridge",
+  "displayName": "OmniAgent — Multi-Chatbot Coding Agent",
+  "description": "ChatGPT, Gemini, Claude, Grok ve DeepSeek modellerini Antigravity kotası harcamadan kendi abonelik CLI'ları, API anahtarları veya Web Köprüsü ile coding agent olarak kullanın.",
+  "version": "1.1.0",
+  "publisher": "omni-agent",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "antigravity",
+    "coding agent",
+    "chatgpt",
+    "gemini",
+    "claude",
+    "grok",
+    "deepseek",
+    "byok"
+  ],
+  "activationEvents": [
+    "onView:omniAgent.chatView"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "omniAgentContainer",
+          "title": "OmniAgent",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "omniAgentContainer": [
+        {
+          "type": "webview",
+          "id": "omniAgent.chatView",
+          "name": "OmniAgent"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "omniAgent.openPanel",
+        "title": "OmniAgent: Paneli Aç"
+      },
+      {
+        "command": "omniAgent.newChat",
+        "title": "OmniAgent: Yeni Sohbet"
+      },
+      {
+        "command": "omniAgent.sendSelection",
+        "title": "OmniAgent: Seçili Kodu Gönder"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "omniAgent.sendSelection",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OmniAgent",
+      "properties": {
+        "omniAgent.defaultProvider": {
+          "type": "string",
+          "default": "gemini",
+          "enum": [
+            "gemini",
+            "openai",
+            "anthropic",
+            "grok",
+            "deepseek",
+            "openrouter",
+            "custom"
+          ],
+          "description": "Varsayılan chatbot sağlayıcısı."
+        },
+        "omniAgent.defaultMode": {
+          "type": "string",
+          "default": "api",
+          "enum": [
+            "cli",
+            "api",
+            "web-bridge"
+          ],
+          "description": "Varsayılan bağlantı modu (cli: Resmi Abonelik CLI, api: API/BYOK Coding Agent, web-bridge: Web Sohbet Köprüsü)."
+        },
+        "omniAgent.permissionMode": {
+          "type": "string",
+          "default": "ask",
+          "enum": [
+            "ask",
+            "auto",
+            "turbo"
+          ],
+          "description": "Ajan izin modu (ask: Yazma ve terminal için sor, auto: Yalnızca terminal için sor, turbo: Tam otomatik)."
+        },
+        "omniAgent.customBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:11434/v1",
+          "description": "Özel OpenAI-uyumlu sunucu Base URL adresi (örn. Ollama, LM Studio, vLLM)."
+        },
+        "omniAgent.maxAgentSteps": {
+          "type": "number",
+          "default": 20,
+          "description": "Tek bir turda ajanın atabileceği maksimum araç çağrısı adımı."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test out-test/tests/*.test.js",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "out-test",
+    "rootDir": "."
+  },
+  "include": [
+    "src/types.ts",
+    "src/providers/**/*.ts",
+    "src/agent/**/*.ts",
+    "src/bridge/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "out-test"]
+}

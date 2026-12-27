@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-app-server.cjs"
+      ],
+      "env": {
+        "OMNI_DATA_DIR": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}
